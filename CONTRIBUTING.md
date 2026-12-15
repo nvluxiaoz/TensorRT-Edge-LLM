@@ -97,6 +97,19 @@ Developer workflow for code contributions is as follows:
   * Once changes are approved, CI will be launched to validate the change. When CI passes, the reviewer will merge the PR.
   * If CI reports any failures, it's up to the requester to fix any CI failures before requesting another review.
 
+### Agent skill changes
+
+For a PR that changes `skills/`, ask an Edge-LLM maintainer to comment
+`/nvskills-ci` after review. Request a new run after each commit that changes
+a skill. Open the **NVSkills CI** status on the PR for validation results.
+Keep the generated signature commit in the PR so the validated skill content
+and its signature merge together.
+
+If the PR comes from a fork, grant the NVSkills signing service account
+(`svc-nvskills-signing` by default) write access to that fork before the
+maintainer requests validation. The service account uses this access to attach
+the generated files to the PR branch.
+
 ### PR Submission Policies
 
 The naming of the merge requests in TensorRT-Edge-LLM follows the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/). If the PR includes an API change that might break user code/API usage, consider adding "BREAKING CHANGE" in the title so that reviewers know what to expect. Additionally, if the PR is not related to any bug and task, consider using "chore" or None as the placeholder.
